@@ -1,0 +1,59 @@
+Assignment: Task
+
+# Task 1
+scores = []
+for i in range(10):
+    score = float(input(f"Enter score {i+1}: "))
+    scores.append(score)
+
+average = sum(scores) / len(scores)
+print("Average:", average)
+
+
+# Task 2 - Insert new score at 5th position (index 4)
+new_score = float(input("Enter new score to insert at position 5: "))
+scores.insert(4, new_score)         
+
+
+# Task 3 - Delete lowest score
+lowest = min(scores)
+scores.remove(lowest)
+
+print("\nUpdated scores:")
+print(scores)
+
+
+
+
+# Task 4 - Searching
+target = float(input("Score to search for: "))
+
+# Linear Search
+found = False
+for i in range(len(scores)):
+    if scores[i] == target:
+        print(f"Found at position {i+1} (Linear Search)")
+        found = True
+        break
+if not found:
+    print("Not found (Linear Search)")
+
+# Binary Search (array must be sorted first)
+scores.sort() 
+left = 0
+right = len(scores) - 1
+found = False
+
+while left <= right:
+    mid = (left + right) // 2
+    if scores[mid] == target:
+        print(f"Found at position {mid+1} (Binary Search)")
+        found = True
+        break
+    elif scores[mid] < target:
+        left = mid + 1
+    else:
+        right = mid - 1
+
+if not found:
+    print("Not found (Binary Search)")
